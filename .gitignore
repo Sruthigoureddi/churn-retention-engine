@@ -1,0 +1,36 @@
+# ============================================================
+# .gitignore — excludes secrets and genuine clutter only
+# ============================================================
+
+# Environment variables — NEVER commit your real API key
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+models/*.pkl
+venv/
+__pycache__/
+*.pyc
+.env
+
+# label_encoders.pkl not needed — app hardcodes the exact mappings
+models/label_encoders.pkl
+
+# Duplicate .py exports of notebooks (keep the .ipynb versions instead)
+notebooks/01_data_cleaning_eda.py
+notebooks/02_feature_engineering.py
+notebooks/03_model_training.py
+
+# Misc experiment folders not part of the final pipeline
+notebooks/catboost_info/
+
+# OS files
+.DS_Store
+Thumbs.db
