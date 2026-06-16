@@ -385,7 +385,7 @@ Rules: 3 strategies, 3 different channels. Every field must reference actual dat
 #   pip install groq
 # ════════════════════════════════════════════════════════════
 
-GROQ_MODEL = "llama-3.1-8b-instant"
+GROQ_MODEL = "llama-3.3-8b-instant"
 
 
 def call_groq(prompt: str, api_key: str) -> dict:
