@@ -40,6 +40,7 @@ import os, re, json
 import numpy as np
 import pandas as pd
 import joblib
+import gdown
 # groq is imported inside call_groq() — install with: pip install groq
 
 
@@ -222,14 +223,28 @@ def compute_all_features(raw: dict) -> dict:
 # 2. MODEL PREDICTION  (exact NB03 encoding)
 # ════════════════════════════════════════════════════════════
 
+
+
 def load_models(models_dir: str = "../models"):
     """Load the 3 saved NB03 models and feature column list."""
+
+    rf_path = os.path.join(models_dir, "rf_model.pkl")
+
+    # Download rf model only if missing
+    if not os.path.exists(rf_path):
+        os.makedirs(models_dir, exist_ok=True)
+        gdown.download(
+            "https://drive.google.com/uc?id=1WWI4CFn3qyd38Te0LdYP1X1w3ibNfJN9",
+            rf_path,
+            quiet=False
+        )
+
     xgb  = joblib.load(os.path.join(models_dir, "xgb_model.pkl"))
     lgbm = joblib.load(os.path.join(models_dir, "lgbm_model.pkl"))
-    rf   = joblib.load(os.path.join(models_dir, "rf_model.pkl"))
+    rf   = joblib.load(rf_path)
     cols = joblib.load(os.path.join(models_dir, "feature_cols.pkl"))
-    return xgb, lgbm, rf, cols
 
+    return xgb, lgbm, rf, cols
 
 def _encode_for_model(features: dict) -> pd.DataFrame:
     """
